@@ -1,0 +1,17 @@
+{
+  "name": "Online Learning Academy — Hindi Classes",
+  "short_name": "OLA Hindi",
+  "description": "Personalised live online Hindi classes for school students, beginners and international families.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1B365D",
+  "icons": [
+    {
+      "src": "assets/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

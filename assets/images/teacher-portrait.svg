@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-label="Clean editorial illustration of an Indian woman Hindi educator">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF6EE"/>
+      <stop offset="100%" stop-color="#EFE7D9"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F7F2E8"/>
+    </linearGradient>
+    <linearGradient id="saree" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#357463"/>
+      <stop offset="100%" stop-color="#225245"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DEC07D"/>
+      <stop offset="100%" stop-color="#B99147"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#2F2626"/>
+      <stop offset="100%" stop-color="#191314"/>
+    </linearGradient>
+    <clipPath id="archClip">
+      <path d="M96 638 L96 292 A224 224 0 0 1 544 292 L544 638 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="640" height="800" fill="url(#bg)"/>
+
+  <!-- Clean Editorial Arch -->
+  <path d="M96 638 L96 292 A224 224 0 0 1 544 292 L544 638 Z" fill="url(#arch)"/>
+
+  <!-- Soft geometric sun accent behind figure -->
+  <circle cx="320" cy="276" r="144" fill="#F2E7D5" opacity="0.75"/>
+
+  <!-- Portrait clipped gracefully inside arch -->
+  <g clip-path="url(#archClip)">
+    <!-- Back Hair & Low Chignon -->
+    <ellipse cx="320" cy="272" rx="92" ry="104" fill="url(#hair)"/>
+    <ellipse cx="320" cy="378" rx="64" ry="38" fill="#171112"/>
+
+    <!-- Minimalist Shoulders & Teal Cotton Saree -->
+    <path d="M120 660 C128 526, 170 456, 248 432 C272 425, 296 422, 320 422 C344 422, 368 425, 392 432 C470 456, 512 526, 520 660 Z" fill="url(#saree)"/>
+
+    <!-- Crisp Diagonal Ivory Handloom Pallu -->
+    <path d="M158 660 C172 560, 206 476, 246 432 L300 424 C306 436, 314 452, 318 468 C286 528, 260 594, 246 660 Z" fill="#F7F1E6"/>
+    <!-- Two Clean Pleat Lines -->
+    <path d="M188 660 C200 568, 226 492, 264 432" fill="none" stroke="#DDD1BC" stroke-width="1.8"/>
+    <path d="M218 660 C230 572, 254 498, 286 436" fill="none" stroke="#D7C8B0" stroke-width="1.8"/>
+    <!-- Clean Zari Borders -->
+    <path d="M158 660 C172 560, 206 476, 246 432" fill="none" stroke="url(#gold)" stroke-width="5"/>
+    <path d="M244 660 C258 594, 284 528, 316 468" fill="none" stroke="url(#gold)" stroke-width="4.5"/>
+
+    <!-- Gentle Neckline Curve -->
+    <path d="M276 428 Q320 478 364 428 L354 418 Q320 454 286 418 Z" fill="#1F4A3E" opacity="0.35"/>
+
+    <!-- Neck -->
+    <path d="M291 344 L291 428 C291 446, 304 456, 320 456 C336 456, 349 446, 349 428 L349 344 Z" fill="#D59A72"/>
+    <path d="M291 344 C300 368, 340 368, 349 344 Z" fill="#BA7E58" opacity="0.45"/>
+
+    <!-- Minimal Fine Gold Chain -->
+    <path d="M289 422 Q320 462 351 422" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="320" cy="442" r="3.6" fill="#DEC07D"/>
+
+    <!-- Ears & Pearl Studs -->
+    <ellipse cx="246" cy="274" rx="10" ry="17" fill="#D59A72"/>
+    <ellipse cx="394" cy="274" rx="10" ry="17" fill="#D59A72"/>
+    <circle cx="244" cy="283" r="5" fill="#FBF8F3" stroke="#D5C8B5" stroke-width="1"/>
+    <circle cx="396" cy="283" r="5" fill="#FBF8F3" stroke="#D5C8B5" stroke-width="1"/>
+
+    <!-- Symmetrical, Clean Face -->
+    <path d="M250 248 C250 188, 280 162, 320 162 C360 162, 390 188, 390 248 C390 296, 372 332, 346 349 C337 355, 329 358, 320 358 C311 358, 303 355, 294 349 C268 332, 250 296, 250 248 Z" fill="#DFA780"/>
+
+    <!-- Subtle Soft Cheek Warmth -->
+    <ellipse cx="278" cy="292" rx="17" ry="9" fill="#C9735C" opacity="0.16"/>
+    <ellipse cx="362" cy="292" rx="17" ry="9" fill="#C9735C" opacity="0.16"/>
+
+    <!-- Clean Eyebrows -->
+    <path d="M270 244 Q288 235 305 243" fill="none" stroke="#261C1B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M335 243 Q352 235 370 244" fill="none" stroke="#261C1B" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Small Terracotta Bindi -->
+    <circle cx="320" cy="230" r="3.8" fill="#BE552C"/>
+
+    <!-- Serene Almond Eyes -->
+    <g>
+      <path d="M274 261 Q289 251 304 261 Q289 268 274 261 Z" fill="#FFFFFF"/>
+      <circle cx="289" cy="260.5" r="5.2" fill="#3D261C"/>
+      <circle cx="289" cy="260.5" r="2.3" fill="#180F0C"/>
+      <circle cx="290.8" cy="258.8" r="1.2" fill="#FFFFFF"/>
+      <path d="M272.5 261.2 Q289 249.5 305.5 261.2" fill="none" stroke="#201615" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g>
+      <path d="M336 261 Q351 251 366 261 Q351 268 336 261 Z" fill="#FFFFFF"/>
+      <circle cx="351" cy="260.5" r="5.2" fill="#3D261C"/>
+      <circle cx="351" cy="260.5" r="2.3" fill="#180F0C"/>
+      <circle cx="352.8" cy="258.8" r="1.2" fill="#FFFFFF"/>
+      <path d="M334.5 261.2 Q351 249.5 367.5 261.2" fill="none" stroke="#201615" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Minimal Delicate Nose Line -->
+    <path d="M320 264 L320 286 Q320 293 313 292" fill="none" stroke="#B67B55" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Warm, Dignified Closed-Lip Smile -->
+    <path d="M298 313 Q320 326 342 313" fill="none" stroke="#9B4A3E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M306 320 Q320 325 334 320" fill="none" stroke="#C97F72" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- Clean Side-Parted Hair Crown Framing Face -->
+    <path d="M242 260 C236 186, 268 144, 326 146 C318 176, 286 204, 248 242 Z" fill="url(#hair)"/>
+    <path d="M398 260 C404 186, 372 144, 314 146 C322 176, 354 204, 392 242 Z" fill="url(#hair)"/>
+    <!-- Subtle single light sheen arc -->
+    <path d="M266 184 C280 162, 298 154, 316 154" fill="none" stroke="#5A4A48" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    <path d="M374 184 C360 162, 342 154, 324 154" fill="none" stroke="#5A4A48" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  </g>
+
+  <!-- Crisp Arch Rim -->
+  <path d="M96 638 L96 292 A224 224 0 0 1 544 292 L544 638" fill="none" stroke="#DFD3BF" stroke-width="2"/>
+
+  <!-- Minimal Solid Warm Horizon Desk -->
+  <rect x="0" y="638" width="640" height="162" fill="#E3D7C4"/>
+  <line x1="0" y1="638" x2="640" y2="638" stroke="#C9B99F" stroke-width="2"/>
+
+  <!-- Crisp Clean Credential Mark -->
+  <g transform="translate(158, 686)">
+    <rect width="324" height="54" rx="27" fill="#1B365D"/>
+    <text x="162" y="24" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="14" font-weight="600" fill="#F2E7D5">हिन्दी शिक्षिका</text>
+    <text x="162" y="42" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.04em" fill="#FFFFFF">12+ Years · Bengaluru · Online Worldwide</text>
+  </g>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-label="Editorial illustration of Hindi school textbooks, notebook, glasses and chai on a wooden study desk">
+  <defs>
+    <linearGradient id="schoolBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6EFE3"/>
+      <stop offset="100%" stop-color="#E7DAC5"/>
+    </linearGradient>
+    <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C89B6B"/>
+      <stop offset="100%" stop-color="#A87A4E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="480" fill="url(#schoolBg)"/>
+
+  <!-- Subtle sunlit window frame glow -->
+  <rect x="0" y="0" width="210" height="280" fill="#FFF9EC" opacity="0.5"/>
+  <rect x="0" y="292" width="720" height="188" fill="url(#deskTop)"/>
+  <line x1="0" y1="292" x2="720" y2="292" stroke="#8C623B" stroke-width="2.5"/>
+
+  <!-- Stacked Hardcover Textbooks (Left) -->
+  <g transform="translate(86, 174)">
+    <ellipse cx="122" cy="144" rx="132" ry="12" fill="#6E4B2B" opacity="0.22"/>
+    <!-- Bottom cream book -->
+    <rect x="6" y="96" width="234" height="42" rx="5" fill="#DFD5C3" stroke="#C5B69E" stroke-width="1.5"/>
+    <rect x="208" y="102" width="28" height="30" rx="2" fill="#FAF7F2"/>
+    <!-- Middle terracotta book -->
+    <rect x="16" y="54" width="214" height="42" rx="5" fill="#BE552C"/>
+    <rect x="28" y="64" width="8" height="22" rx="2" fill="#E99A79" opacity="0.6"/>
+    <rect x="196" y="60" width="30" height="30" rx="2" fill="#FAF7F2"/>
+    <!-- Top indigo book -->
+    <rect x="26" y="12" width="194" height="42" rx="5" fill="#1B365D"/>
+    <rect x="40" y="22" width="8" height="22" rx="2" fill="#8DA6C7" opacity="0.65"/>
+    <rect x="186" y="18" width="30" height="30" rx="2" fill="#FAF7F2"/>
+    <text x="114" y="40" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="18" font-weight="700" fill="#FAF7F2">हिन्दी</text>
+  </g>
+
+  <!-- Wooden Pencil Cup (Back Right) -->
+  <g transform="translate(494, 152)">
+    <ellipse cx="38" cy="156" rx="42" ry="8" fill="#6E4B2B" opacity="0.22"/>
+    <rect x="14" y="8" width="9" height="84" rx="2" fill="#1B365D" transform="rotate(-12 18 70)"/>
+    <rect x="30" y="0" width="9" height="92" rx="2" fill="#BE552C" transform="rotate(2 34 70)"/>
+    <rect x="46" y="10" width="9" height="82" rx="2" fill="#2E6F5E" transform="rotate(11 50 70)"/>
+    <rect x="6" y="72" width="64" height="82" rx="10" fill="#855B38"/>
+    <ellipse cx="38" cy="74" rx="32" ry="7" fill="#5D3E23"/>
+  </g>
+
+  <!-- Open Cream Notebook with Brass Bookmark (Center Foreground) -->
+  <g transform="translate(216, 314)">
+    <rect x="-8" y="8" width="276" height="114" rx="10" fill="#6E4B2B" opacity="0.22"/>
+    <rect x="0" y="0" width="262" height="112" rx="6" fill="#2E6F5E"/>
+    <rect x="8" y="6" width="122" height="100" rx="3" fill="#FAF7F2"/>
+    <rect x="132" y="6" width="122" height="100" rx="3" fill="#FFFFFF"/>
+    <line x1="130" y1="4" x2="130" y2="108" stroke="#D1C6B4" stroke-width="2"/>
+    <!-- Left page ruled lines & Hindi letters -->
+    <text x="22" y="34" font-family="Noto Sans Devanagari, sans-serif" font-size="16" font-weight="700" fill="#1B365D">क  ख  ग  घ</text>
+    <line x1="22" y1="46" x2="114" y2="46" stroke="#E2D9C9" stroke-width="2"/>
+    <text x="22" y="66" font-family="Noto Sans Devanagari, sans-serif" font-size="14" font-weight="600" fill="#BE552C">व्याकरण · पाठ</text>
+    <line x1="22" y1="78" x2="114" y2="78" stroke="#E2D9C9" stroke-width="2"/>
+    <line x1="22" y1="92" x2="94" y2="92" stroke="#E2D9C9" stroke-width="2"/>
+    <!-- Right page checklist lines -->
+    <line x1="146" y1="30" x2="236" y2="30" stroke="#E2D9C9" stroke-width="2"/>
+    <line x1="146" y1="48" x2="226" y2="48" stroke="#E2D9C9" stroke-width="2"/>
+    <line x1="146" y1="66" x2="232" y2="66" stroke="#E2D9C9" stroke-width="2"/>
+    <line x1="146" y1="84" x2="208" y2="84" stroke="#E2D9C9" stroke-width="2"/>
+    <!-- Brass bookmark -->
+    <rect x="192" y="-12" width="16" height="92" rx="3" fill="#C9A255" transform="rotate(6 200 34)"/>
+    <circle cx="204" cy="-2" r="2.5" fill="#7D5E24"/>
+  </g>
+
+  <!-- Reading Glasses (Front Right) -->
+  <g transform="translate(520, 382) rotate(-8)">
+    <circle cx="26" cy="22" r="20" fill="rgba(255,255,255,0.4)" stroke="#4A3222" stroke-width="4"/>
+    <circle cx="84" cy="22" r="20" fill="rgba(255,255,255,0.4)" stroke="#4A3222" stroke-width="4"/>
+    <path d="M46 20 Q55 12 64 20" fill="none" stroke="#4A3222" stroke-width="4"/>
+    <line x1="6" y1="18" x2="-8" y2="6" stroke="#4A3222" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Warm Ceramic Chai Cup -->
+  <g transform="translate(588, 250)">
+    <ellipse cx="32" cy="60" rx="36" ry="7" fill="#6E4B2B" opacity="0.22"/>
+    <path d="M56 18 C74 18, 74 42, 56 42" fill="none" stroke="#F6F1E8" stroke-width="5.5"/>
+    <rect x="8" y="6" width="50" height="50" rx="12" fill="#F6F1E8" stroke="#D9CEBC" stroke-width="1.5"/>
+    <ellipse cx="33" cy="8" rx="24" ry="5.5" fill="#B57B4C"/>
+    <path d="M22 -4 Q18 -18 24 -28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+    <path d="M38 -6 Q34 -22 40 -32" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.62"/>
+  </g>
+
+  <!-- Label Chip -->
+  <g transform="translate(86, 56)">
+    <rect width="174" height="36" rx="18" fill="#FFFFFF" stroke="#E0D6C6" stroke-width="1.5"/>
+    <text x="87" y="23" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#1B365D">CBSE · ICSE · State Boards</text>
+  </g>
+</svg>

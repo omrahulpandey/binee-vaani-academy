@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Warm illustrated scene of a live online Hindi lesson at a sunlit wooden study desk">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF4EA"/>
+      <stop offset="100%" stop-color="#EDE3D2"/>
+    </linearGradient>
+    <linearGradient id="sunBeam" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7E2" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF7E2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#224470"/>
+      <stop offset="100%" stop-color="#162D4D"/>
+    </linearGradient>
+    <linearGradient id="deskGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C89B6B"/>
+      <stop offset="100%" stop-color="#A6784C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Room -->
+  <rect width="800" height="600" fill="url(#wallGrad)"/>
+
+  <!-- Window & Linen Curtain (Right) -->
+  <rect x="592" y="42" width="168" height="310" rx="10" fill="#E6EEF2" stroke="#D3C6B2" stroke-width="4"/>
+  <line x1="676" y1="42" x2="676" y2="352" stroke="#D3C6B2" stroke-width="4"/>
+  <line x1="592" y1="196" x2="760" y2="196" stroke="#D3C6B2" stroke-width="4"/>
+  <!-- Soft sun inside window -->
+  <circle cx="716" cy="96" r="28" fill="#FCE7B2" opacity="0.8"/>
+  <!-- Curtain fold -->
+  <path d="M582 32 C610 110, 608 250, 578 366 L618 366 C636 250, 634 115, 616 32 Z" fill="#F6EFE3" stroke="#DFD3C0" stroke-width="2"/>
+  <line x1="564" y1="30" x2="774" y2="30" stroke="#8C6746" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Diagonal sunlight wash -->
+  <polygon points="592,50 760,180 420,450 180,390" fill="url(#sunBeam)"/>
+
+  <!-- Wall Bookshelf (Left) -->
+  <g>
+    <rect x="58" y="96" width="214" height="14" rx="3" fill="#9E734B"/>
+    <rect x="58" y="218" width="214" height="14" rx="3" fill="#9E734B"/>
+    <!-- Top shelf books -->
+    <rect x="76" y="42" width="22" height="54" rx="2" fill="#1B365D"/>
+    <rect x="102" y="50" width="20" height="46" rx="2" fill="#BE552C"/>
+    <rect x="126" y="38" width="26" height="58" rx="2" fill="#2E6F5E"/>
+    <rect x="156" y="54" width="18" height="42" rx="2" fill="#DFC9A6"/>
+    <!-- Small framed print on shelf -->
+    <rect x="196" y="36" width="58" height="60" rx="4" fill="#FFFFFF" stroke="#B6895B" stroke-width="3"/>
+    <text x="225" y="75" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="26" font-weight="700" fill="#BE552C">अ</text>
+    <!-- Lower shelf books & plant -->
+    <rect x="76" y="164" width="24" height="54" rx="2" fill="#DFC9A6"/>
+    <rect x="104" y="172" width="19" height="46" rx="2" fill="#1B365D"/>
+    <rect x="127" y="158" width="24" height="60" rx="2" fill="#BE552C"/>
+    <!-- Potted plant -->
+    <path d="M204 190 L238 190 L232 218 L210 218 Z" fill="#C47852"/>
+    <path d="M221 190 C208 168, 194 166, 192 152 C206 154, 218 168, 221 190 Z" fill="#2E6F5E"/>
+    <path d="M221 190 C234 164, 250 162, 252 146 C236 150, 225 168, 221 190 Z" fill="#3B8773"/>
+    <path d="M221 190 C216 158, 214 140, 222 132 C228 144, 226 164, 221 190 Z" fill="#245A4B"/>
+  </g>
+
+  <!-- Floating Warm Greeting Badge -->
+  <g transform="translate(340, 82)">
+    <rect x="0" y="0" width="176" height="66" rx="14" fill="#FFFFFF" stroke="#E0D6C6" stroke-width="2"/>
+    <polygon points="48,66 64,66 50,82" fill="#FFFFFF" stroke="#E0D6C6" stroke-width="2"/>
+    <rect x="46" y="61" width="22" height="8" fill="#FFFFFF"/>
+    <text x="88" y="34" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="22" font-weight="700" fill="#1B365D">नमस्ते!</text>
+    <text x="88" y="53" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#2E6F5E">Live 1-on-1 Hindi Class</text>
+  </g>
+
+  <!-- Study Desk Surface -->
+  <rect x="0" y="390" width="800" height="32" fill="#B58556"/>
+  <rect x="0" y="422" width="800" height="178" fill="url(#deskGrad)"/>
+  <line x1="0" y1="422" x2="800" y2="422" stroke="#8C623B" stroke-width="2"/>
+  <!-- Subtle desk grain -->
+  <path d="M40 462 Q220 456 420 464 T760 458" fill="none" stroke="#966A40" stroke-width="1.5" opacity="0.45"/>
+  <path d="M80 526 Q280 520 510 528 T720 522" fill="none" stroke="#966A40" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- Open Laptop (Center-Right) -->
+  <g transform="translate(300, 198)">
+    <!-- Soft shadow on desk -->
+    <ellipse cx="164" cy="222" rx="176" ry="12" fill="#6E4B2B" opacity="0.22"/>
+    <!-- Screen lid -->
+    <rect x="28" y="0" width="272" height="192" rx="14" fill="#1A2433"/>
+    <rect x="40" y="12" width="248" height="168" rx="6" fill="url(#screenGrad)"/>
+    <!-- Top camera dot -->
+    <circle cx="164" cy="6.5" r="2.5" fill="#4B5B73"/>
+
+    <!-- Teacher video tile inside screen -->
+    <circle cx="132" cy="84" r="30" fill="#D49A74"/>
+    <!-- Teacher hair -->
+    <path d="M102 82 C102 52, 162 52, 162 82 C156 66, 114 66, 102 82 Z" fill="#231D1A"/>
+    <circle cx="132" cy="75" r="2.5" fill="#BE552C"/>
+    <!-- Smile & eyes -->
+    <circle cx="122" cy="82" r="2.2" fill="#2B211C"/>
+    <circle cx="142" cy="82" r="2.2" fill="#2B211C"/>
+    <path d="M123 95 Q132 103 141 95" fill="none" stroke="#7A3E2E" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Saree shoulders -->
+    <path d="M84 180 C88 134, 110 120, 132 120 C154 120, 176 134, 180 180 Z" fill="#2E6F5E"/>
+    <path d="M98 180 L146 122 L162 126 L118 180 Z" fill="#DFD5C3" opacity="0.88"/>
+
+    <!-- Lesson whiteboard strip on right side of screen -->
+    <rect x="192" y="26" width="84" height="114" rx="8" fill="#FAF7F2"/>
+    <text x="234" y="64" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="28" font-weight="700" fill="#BE552C">क</text>
+    <text x="234" y="92" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="16" font-weight="600" fill="#1B365D">कमल</text>
+    <line x1="208" y1="108" x2="260" y2="108" stroke="#D8CEBF" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="214" y1="120" x2="254" y2="120" stroke="#D8CEBF" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Video controls bar -->
+    <rect x="108" y="150" width="112" height="18" rx="9" fill="#0F1D30" opacity="0.72"/>
+    <circle cx="132" cy="159" r="4" fill="#2E6F5E"/>
+    <circle cx="164" cy="159" r="4" fill="#FAF7F2" opacity="0.85"/>
+    <circle cx="196" cy="159" r="4" fill="#BE552C"/>
+
+    <!-- Laptop base -->
+    <path d="M0 198 L328 198 L314 218 L14 218 Z" fill="#DDE2E8"/>
+    <rect x="134" y="198" width="60" height="5" rx="2" fill="#B6C0CC"/>
+  </g>
+
+  <!-- Open Hindi Practice Notebook (Left foreground) -->
+  <g transform="translate(86, 428) rotate(-4)">
+    <polygon points="0,12 198,12 214,96 -10,96" fill="#6E4B2B" opacity="0.22"/>
+    <polygon points="0,4 196,4 206,86 -4,86" fill="#1B365D"/>
+    <polygon points="6,0 98,6 98,80 2,74" fill="#FAF7F2"/>
+    <polygon points="98,6 190,0 194,74 98,80" fill="#FFFFFF"/>
+    <!-- Left page ruled lines & Devanagari -->
+    <line x1="18" y1="22" x2="86" y2="25" stroke="#DFD5C5" stroke-width="1.8"/>
+    <line x1="18" y1="40" x2="86" y2="43" stroke="#DFD5C5" stroke-width="1.8"/>
+    <line x1="18" y1="58" x2="86" y2="61" stroke="#DFD5C5" stroke-width="1.8"/>
+    <text x="20" y="21" font-family="Noto Sans Devanagari, sans-serif" font-size="14" font-weight="600" fill="#1B365D">अ  आ  इ</text>
+    <text x="20" y="39" font-family="Noto Sans Devanagari, sans-serif" font-size="14" font-weight="600" fill="#BE552C">ई  उ  ऊ</text>
+    <!-- Right page ruled lines -->
+    <line x1="110" y1="25" x2="178" y2="22" stroke="#DFD5C5" stroke-width="1.8"/>
+    <line x1="110" y1="43" x2="178" y2="40" stroke="#DFD5C5" stroke-width="1.8"/>
+    <line x1="110" y1="61" x2="178" y2="58" stroke="#DFD5C5" stroke-width="1.8"/>
+    <text x="112" y="22" font-family="Noto Sans Devanagari, sans-serif" font-size="13" font-weight="600" fill="#2E6F5E">घर · जल</text>
+  </g>
+
+  <!-- Pencil lying next to notebook -->
+  <g transform="translate(260, 496) rotate(-14)">
+    <rect x="0" y="0" width="96" height="8" rx="2" fill="#BE552C"/>
+    <polygon points="96,0 112,4 96,8" fill="#F0D2AE"/>
+    <polygon points="107,2.8 112,4 107,5.2" fill="#2B2F36"/>
+    <rect x="-8" y="0" width="10" height="8" rx="1" fill="#E3B39E"/>
+  </g>
+
+  <!-- Pencil Holder & Mug (Right foreground) -->
+  <g transform="translate(656, 378)">
+    <!-- Pencils -->
+    <rect x="14" y="-36" width="8" height="48" rx="2" fill="#1B365D" transform="rotate(-10 18 12)"/>
+    <rect x="30" y="-42" width="8" height="54" rx="2" fill="#BE552C" transform="rotate(4 34 12)"/>
+    <rect x="44" y="-32" width="8" height="44" rx="2" fill="#2E6F5E" transform="rotate(14 48 12)"/>
+    <!-- Wooden cup -->
+    <rect x="8" y="4" width="54" height="62" rx="8" fill="#7D5533"/>
+    <ellipse cx="35" cy="6" rx="27" ry="6" fill="#5D3E23"/>
+  </g>
+
+  <!-- Warm Chai Cup -->
+  <g transform="translate(602, 464)">
+    <ellipse cx="28" cy="48" rx="34" ry="7" fill="#6E4B2B" opacity="0.24"/>
+    <path d="M48 14 C64 14, 64 36, 48 36" fill="none" stroke="#F4EFE6" stroke-width="5"/>
+    <rect x="6" y="4" width="44" height="42" rx="10" fill="#F4EFE6" stroke="#D9CEBC" stroke-width="1.5"/>
+    <ellipse cx="28" cy="6" rx="21" ry="5" fill="#B57B4C"/>
+    <!-- Delicate steam curls -->
+    <path d="M18 -6 Q14 -18 20 -28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+    <path d="M32 -8 Q28 -22 34 -32" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.62"/>
+  </g>
+</svg>

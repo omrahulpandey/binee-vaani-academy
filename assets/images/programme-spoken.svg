@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-label="Editorial illustration of friendly spoken Hindi online conversation with speech bubbles and headphones">
+  <defs>
+    <linearGradient id="spokenBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2ECE1"/>
+      <stop offset="100%" stop-color="#E4EFEA"/>
+    </linearGradient>
+    <linearGradient id="tableGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C89B6B"/>
+      <stop offset="100%" stop-color="#A87A4E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="480" fill="url(#spokenBg)"/>
+
+  <!-- Warm architectural arch -->
+  <path d="M180 420 L180 200 A180 180 0 0 1 540 200 L540 420 Z" fill="#FAF7F2" opacity="0.72"/>
+
+  <!-- Decorative leaves (right) -->
+  <g transform="translate(566, 178)">
+    <path d="M40 160 C22 108, 42 54, 72 28 C82 72, 72 126, 40 160 Z" fill="#2E6F5E" opacity="0.82"/>
+    <path d="M36 164 C68 122, 108 106, 128 86 C116 128, 78 156, 36 164 Z" fill="#3C8773" opacity="0.78"/>
+    <path d="M34 162 C6 130, -18 118, -26 92 C4 106, 26 130, 34 162 Z" fill="#255A4B" opacity="0.78"/>
+  </g>
+
+  <!-- Floating Conversation Bubbles -->
+  <g transform="translate(76, 86)">
+    <rect width="184" height="70" rx="16" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="2"/>
+    <polygon points="132,70 148,70 144,86" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="2"/>
+    <rect x="128" y="64" width="24" height="9" fill="#FFFFFF"/>
+    <text x="92" y="34" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="22" font-weight="700" fill="#1B365D">नमस्ते, कैसे हैं?</text>
+    <text x="92" y="55" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#6A737E">Namaste, kaise hain?</text>
+  </g>
+
+  <g transform="translate(454, 72)">
+    <rect width="192" height="70" rx="16" fill="#2E6F5E"/>
+    <polygon points="40,70 58,70 42,86" fill="#2E6F5E"/>
+    <text x="96" y="34" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">बहुत अच्छा!</text>
+    <text x="96" y="55" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#D5EAE3">Bahut achha! — Very well!</text>
+  </g>
+
+  <!-- Desk / Table surface -->
+  <rect x="0" y="348" width="720" height="132" fill="url(#tableGrad)"/>
+  <line x1="0" y1="348" x2="720" y2="348" stroke="#8C623B" stroke-width="2.5"/>
+
+  <!-- Centered Friendly Learner + Headphones + Laptop -->
+  <g transform="translate(226, 152)">
+    <!-- Learner torso -->
+    <path d="M58 202 C64 134, 96 112, 134 112 C172 112, 204 134, 210 202 Z" fill="#BE552C"/>
+    <!-- Scarf/collar accent -->
+    <path d="M104 116 Q134 146 164 116 L154 110 Q134 128 114 110 Z" fill="#FAF7F2"/>
+    <!-- Neck -->
+    <rect x="120" y="92" width="28" height="28" rx="10" fill="#D8A27A"/>
+    <!-- Head -->
+    <circle cx="134" cy="64" r="38" fill="#DFAD86"/>
+    <!-- Hair -->
+    <path d="M94 64 C94 24, 174 24, 174 64 C166 42, 114 42, 94 64 Z" fill="#2A211D"/>
+    <!-- Headphones arc -->
+    <path d="M90 66 A44 44 0 0 1 178 66" fill="none" stroke="#1B365D" stroke-width="7" stroke-linecap="round"/>
+    <rect x="82" y="54" width="16" height="30" rx="7" fill="#1B365D"/>
+    <rect x="170" y="54" width="16" height="30" rx="7" fill="#1B365D"/>
+    <!-- Eyes & warm smile -->
+    <circle cx="121" cy="64" r="2.8" fill="#2B211C"/>
+    <circle cx="147" cy="64" r="2.8" fill="#2B211C"/>
+    <path d="M120 79 Q134 90 148 79" fill="none" stroke="#7A3E2E" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Mic boom -->
+    <path d="M90 78 Q98 92 120 90" fill="none" stroke="#1B365D" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="121" cy="90" r="3" fill="#2E6F5E"/>
+  </g>
+
+  <!-- Minimal Laptop Foreground -->
+  <g transform="translate(230, 324)">
+    <ellipse cx="130" cy="74" rx="136" ry="9" fill="#6E4B2B" opacity="0.24"/>
+    <rect x="28" y="-34" width="204" height="92" rx="10" fill="#1B365D"/>
+    <rect x="36" y="-26" width="188" height="76" rx="5" fill="#244776"/>
+    <!-- Gentle sound wave bars on laptop -->
+    <g fill="#FAF7F2" opacity="0.88">
+      <rect x="92" y="4" width="6" height="18" rx="3"/>
+      <rect x="106" y="-6" width="6" height="38" rx="3"/>
+      <rect x="120" y="0" width="6" height="26" rx="3"/>
+      <rect x="134" y="-10" width="6" height="46" rx="3" fill="#F29E74"/>
+      <rect x="148" y="-2" width="6" height="30" rx="3"/>
+      <rect x="162" y="6" width="6" height="14" rx="3"/>
+    </g>
+    <path d="M0 58 L260 58 L248 72 L12 72 Z" fill="#DDE2E8"/>
+  </g>
+
+  <!-- Small Notebook (Left Foreground) -->
+  <g transform="translate(68, 368) rotate(-6)">
+    <rect width="120" height="74" rx="6" fill="#FAF7F2" stroke="#D5C8B5" stroke-width="1.5"/>
+    <text x="16" y="30" font-family="Noto Sans Devanagari, sans-serif" font-size="14" font-weight="700" fill="#BE552C">धन्यवाद!</text>
+    <line x1="16" y1="42" x2="100" y2="42" stroke="#E2D9C9" stroke-width="2"/>
+    <line x1="16" y1="56" x2="86" y2="56" stroke="#E2D9C9" stroke-width="2"/>
+  </g>
+</svg>
