@@ -106,9 +106,7 @@
   </ul>
   <div class="btn-row" style="margin-top:20px;">
     <a class="btn btn-primary" href="consultation.html">Book Free Consultation</a>
-    <a class="btn btn-outline" data-cfg-email href="mailto:admissions@onlinelearningacademy.in">Email Admissions</a>
   </div>
-</div>
 </div>
   <main id="main-content">
 
@@ -120,7 +118,7 @@
           <p class="lead">Personalised live online Hindi classes for school students, beginners and international learners. Build strong reading, writing, grammar and speaking skills with an experienced educator and clear progress tracking.</p>
           <div class="btn-row">
             <a class="btn btn-primary btn-lg" href="consultation.html">Book Your Free Consultation</a>
-            <a class="btn btn-outline btn-lg" href="#programmes">Explore Programmes</a>
+            <button class="btn btn-outline btn-lg" id="open-mini-practice" type="button">Mini Practice</button>
           </div>
           <div class="hero-trust">
             <div class="trust-item">
@@ -148,6 +146,51 @@
         </div>
       </div>
     </section>
+
+
+    <!-- Interactive Hindi Mini Practice Modal -->
+    <div class="modal-backdrop" id="mini-practice-modal" role="dialog" aria-modal="true" aria-labelledby="practice-modal-title">
+      <div class="modal-panel practice-modal-panel">
+        <button class="modal-close" type="button" aria-label="Close Mini Practice">×</button>
+        <span class="eyebrow" style="margin-bottom:4px;">Fun Pronunciation Practice</span>
+        <h2 id="practice-modal-title" style="font-size:1.45rem; padding-right:34px; margin-bottom:2px;">Hindi Letter &amp; Word Practice</h2>
+        <div class="practice-tabs" role="group" aria-label="Filter letters">
+          <button type="button" class="practice-tab active" data-practice-filter="all" aria-pressed="true">All (17)</button>
+          <button type="button" class="practice-tab" data-practice-filter="vowel" aria-pressed="false">Vowels (स्वर)</button>
+          <button type="button" class="practice-tab" data-practice-filter="consonant" aria-pressed="false">Consonants (व्यंजन)</button>
+        </div>
+        <div class="practice-stage">
+          <div class="practice-meta-row">
+            <span id="practice-counter">1 / 17</span>
+            <span id="practice-stars">⭐ 0 practised</span>
+          </div>
+          <div class="practice-letter" id="practice-letter" lang="hi">अ</div>
+          <div class="practice-sound" id="practice-sound">Sound: a (as in America)</div>
+          <div class="practice-play-row">
+            <button type="button" class="btn btn-primary btn-sm" id="practice-hear-letter">🔊 Hear Letter</button>
+            <button type="button" class="btn btn-outline btn-sm" id="practice-mark-btn">Mark Practised</button>
+          </div>
+          <div class="practice-word-box">
+            <div class="small muted" style="font-weight:600; text-transform:uppercase; letter-spacing:0.06em;">Practice Word</div>
+            <div class="practice-word" id="practice-word" lang="hi">अनार</div>
+            <div class="practice-word-meaning" id="practice-word-meaning">Anaar — Pomegranate</div>
+            <button type="button" class="btn btn-navy btn-sm" id="practice-hear-word">🔊 Hear Word</button>
+          </div>
+          <p class="practice-tip" id="practice-tip">Short, relaxed open mouth sound — say 'uh-naar'.</p>
+        </div>
+        <div class="practice-nav-row">
+          <button type="button" class="btn btn-outline btn-sm" id="practice-prev">← Prev</button>
+          <button type="button" class="btn btn-outline btn-sm" id="practice-shuffle">Shuffle</button>
+          <button type="button" class="btn btn-primary btn-sm" id="practice-next">Next →</button>
+        </div>
+        <div class="practice-speed-row">
+          <label class="checkbox-row" style="gap:6px; font-size:0.82rem;">
+            <input type="checkbox" id="practice-slow-toggle">
+            <span>Slow pronunciation mode</span>
+          </label>
+        </div>
+      </div>
+    </div>
 
     <section class="section section-soft" id="programmes">
       <div class="container">
@@ -381,7 +424,7 @@
           <h2>What families value in our classes</h2>
           <p class="small muted">Illustrative sample feedback placeholders — replace with verified, permissioned parent testimonials in <code>testimonials.html</code> before launch.</p>
         </div>
-        <div class="grid-3 reveal">
+        <div class="grid-3 testimonials-row reveal">
           <article class="quote-card">
             <div class="quote-mark" aria-hidden="true">“</div>
             <blockquote>My daughter struggled with matras and feared Hindi dictations. Steady weekly worksheets and patient explanations helped her read chapters aloud with confidence.</blockquote>
@@ -469,7 +512,6 @@
           </div>
           <div class="btn-row">
             <a class="btn btn-primary btn-lg" href="consultation.html">Book Free Consultation</a>
-            <a class="btn btn-outline-light" data-cfg-email href="mailto:admissions@onlinelearningacademy.in">Email Us</a>
           </div>
         </div>
       </div>
@@ -490,7 +532,7 @@
         <p>Personalised live online Hindi classes for school students, beginners and international families — led by an educator with 12+ years of teaching experience.</p>
         <p class="small" style="margin-top:12px;">All lessons are delivered live online via approved video classrooms. No physical goods are shipped.</p>
       </div>
-      <div>
+      <div class="footer-col-hide-mobile">
         <h4>Programmes</h4>
         <ul class="footer-links">
           <li><a href="hindi-tuition-for-cbse-students.html">CBSE Hindi Tuition</a></li>
@@ -515,11 +557,9 @@
         </ul>
       </div>
       <div>
-        <h4>Policies &amp; Contact</h4>
+        <h4>Policies</h4>
         <ul class="footer-links">
-          <li><a data-cfg-email href="mailto:admissions@onlinelearningacademy.in">admissions@onlinelearningacademy.in</a></li>
-          <li><a data-cfg-phone-link href="tel:+919800000000">Phone: <span data-cfg-phone-display>+91 98000 00000</span></a></li>
-          <li style="margin-top:14px;"><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms &amp; Conditions</a></li>
           <li><a href="refund-policy.html">Refund &amp; Cancellation</a></li>
         </ul>

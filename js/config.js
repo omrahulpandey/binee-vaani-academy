@@ -26,13 +26,8 @@ window.ACADEMY_CONFIG = {
     introVideoUrl: ""
   },
 
-  // Contact channels (replace placeholders before going live)
+  // Contact & site URL (add real contact details later if desired)
   contact: {
-    email: "admissions@onlinelearningacademy.in",
-    phoneDisplay: "+91 98000 00000",
-    phoneHref: "tel:+919800000000",
-    hoursGST: "Mon–Sat, 7:30 AM – 6:30 PM GST (UAE)",
-    grievanceEmail: "privacy@onlinelearningacademy.in",
     siteUrl: "https://your-domain.com"
   },
 
@@ -40,7 +35,7 @@ window.ACADEMY_CONFIG = {
   integrations: {
     // Paste your deployed Google Apps Script Web App URL (ends with /exec)
     // Setup guide: backend/google-apps-script.gs & README.md
-    googleSheetUrl: "https://script.google.com/macros/s/AKfycbzKbGevRXvUu0Cndf5iNe1Bf-5yiKzJuFAiQA-yrSh4ueXoXLhauBcyCNJw_UP6o5gOTQ/exec",
+    googleSheetUrl: "",
     // Optional email-only fallback (if you don't use Google Sheets):
     formspreeEndpoint: "",
     web3formsKey: "",

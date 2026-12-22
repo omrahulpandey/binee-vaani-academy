@@ -32,30 +32,8 @@
     document.querySelectorAll("[data-cfg-teacher-qual]").forEach((el) => {
       if (CFG.teacher?.qualifications) el.textContent = CFG.teacher.qualifications;
     });
-    document.querySelectorAll("[data-cfg-email]").forEach((el) => {
-      if (CFG.contact?.email) {
-        el.textContent = CFG.contact.email;
-        if (el.tagName === "A") el.href = `mailto:${CFG.contact.email}`;
-      }
-    });
-    document.querySelectorAll("[data-cfg-grievance-email]").forEach((el) => {
-      const addr = CFG.contact?.grievanceEmail || CFG.contact?.email;
-      if (addr) {
-        el.textContent = addr;
-        if (el.tagName === "A") el.href = `mailto:${addr}`;
-      }
-    });
-    document.querySelectorAll("[data-cfg-phone-display]").forEach((el) => {
-      if (CFG.contact?.phoneDisplay) el.textContent = CFG.contact.phoneDisplay;
-    });
-    document.querySelectorAll("[data-cfg-phone-link]").forEach((el) => {
-      if (CFG.contact?.phoneHref) el.href = CFG.contact.phoneHref;
-    });
     document.querySelectorAll("[data-cfg-year]").forEach((el) => {
       el.textContent = String(new Date().getFullYear());
-    });
-    document.querySelectorAll("[data-cfg-hours-gst]").forEach((el) => {
-      if (CFG.contact?.hoursGST) el.textContent = CFG.contact.hoursGST;
     });
   }
 
@@ -307,23 +285,8 @@
             remoteSent = resp.ok;
           }
         } catch (_) {
-          remoteNote = "Could not reach the online sheet right now. You can also send your details directly via Email below.";
+          remoteNote = "Could not reach the online sheet right now. Your enquiry is saved locally — please try again shortly.";
         }
-
-        // 3. Build instant Email follow-up link
-        const summaryLines = [
-          `Namaste! I submitted an enquiry (${lead.id}) for a free 15-minute Hindi consultation.`,
-          `Parent/Learner: ${lead.name}`,
-          `Phone: ${lead.phone}`,
-          `Country: ${lead.country}`,
-          `Programme: ${lead.programme || "Hindi Classes"}`,
-          lead.grade ? `Grade/Class: ${lead.grade}` : "",
-          lead.board && lead.board !== "N/A" ? `Board: ${lead.board}` : "",
-          lead.level ? `Current Level: ${lead.level}` : "",
-          `Preferred Channel: ${lead.channel}`
-        ].filter(Boolean).join("\n");
-
-        const mailHref = `mailto:${CFG.contact?.email || "admissions@onlinelearningacademy.in"}?subject=${encodeURIComponent(`Free Hindi Consultation Enquiry — ${lead.name} (${lead.id})`)}&body=${encodeURIComponent(summaryLines)}`;
 
         const resultBox = form.querySelector("[data-form-result]") || form.parentElement.querySelector("[data-form-result]");
         if (resultBox) {
@@ -331,11 +294,8 @@
             <h4>Enquiry received — Reference ${lead.id}</h4>
             <p class="small">${remoteSent
               ? "Thank you! Your enquiry has been saved securely and our team will reach out shortly to schedule your free 15-minute consultation."
-              : "Thank you! Your enquiry has been recorded. You may also tap Email below to send a copy straight to our admissions desk."}</p>
+              : "Thank you! Your enquiry has been recorded. Our team will reach out shortly to schedule your free 15-minute consultation."}</p>
             ${remoteNote ? `<p class="small muted">${remoteNote}</p>` : ""}
-            <div class="btn-row" style="margin-top:14px;">
-              <a class="btn btn-outline btn-sm" href="${mailHref}">Send via Email</a>
-            </div>
           `;
           resultBox.classList.add("visible");
           resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -428,11 +388,6 @@
     let currentPasscode = "";
     let liveLeadsCache = [];
 
-    if (authModeNote) {
-      authModeNote.textContent = isLiveMode
-        ? "Passcode is verified securely against your Google Apps Script backend before live sheet data is returned."
-        : "Currently in local browser preview mode. Connect your free Google Sheet Web App URL in js/config.js to fetch live submissions across devices.";
-    }
     if (modeBadge) {
       modeBadge.textContent = isLiveMode ? "Live Google Sheet Connected" : "Local Preview Mode";
       modeBadge.className = `status-tag ${isLiveMode ? "status-good" : "status-practice"}`;
@@ -1022,6 +977,164 @@
     }
   }
 
+  // Interactive Hindi Mini Practice (Letter -> Word pronunciation modal)
+  function initMiniPractice() {
+    const openBtn = document.getElementById("open-mini-practice");
+    const modal = document.getElementById("mini-practice-modal");
+    if (!openBtn || !modal) return;
+
+    const CARDS = [
+      { letter: "अ", type: "vowel", sound: "a (as in America)", word: "अनार", translit: "Anaar", meaning: "Pomegranate", tip: "Short, relaxed open mouth sound — say 'uh-naar'." },
+      { letter: "आ", type: "vowel", sound: "aa (as in father)", word: "आम", translit: "Aam", meaning: "Mango", tip: "Hold the vowel slightly longer than अ." },
+      { letter: "इ", type: "vowel", sound: "i (as in sit)", word: "इमली", translit: "Imli", meaning: "Tamarind", tip: "Quick, crisp smile sound — don't stretch it." },
+      { letter: "ई", type: "vowel", sound: "ee (as in tree)", word: "ईख", translit: "Eekh", meaning: "Sugarcane", tip: "Stretch the 'ee' sound gently." },
+      { letter: "उ", type: "vowel", sound: "u (as in put)", word: "उल्लू", translit: "Ulloo", meaning: "Owl", tip: "Short rounded-lip sound." },
+      { letter: "ऊ", type: "vowel", sound: "oo (as in moon)", word: "ऊन", translit: "Oon", meaning: "Wool", tip: "Rounded lips held a beat longer." },
+      { letter: "क", type: "consonant", sound: "ka (clean, soft k)", word: "कमल", translit: "Kamal", meaning: "Lotus", tip: "Keep it crisp without an extra puff of air." },
+      { letter: "ख", type: "consonant", sound: "kha (aspirated k)", word: "खरगोश", translit: "Khargosh", meaning: "Rabbit", tip: "Feel a light puff of air on your palm after 'k'." },
+      { letter: "ग", type: "consonant", sound: "ga (as in go)", word: "गमला", translit: "Gamla", meaning: "Flower pot", tip: "Voiced soft sound from the back of the throat." },
+      { letter: "च", type: "consonant", sound: "cha (as in chair)", word: "चम्मच", translit: "Chammach", meaning: "Spoon", tip: "Touch the tip of your tongue behind top teeth." },
+      { letter: "ज", type: "consonant", sound: "ja (as in jam)", word: "जहाज", translit: "Jahaaz", meaning: "Ship", tip: "Smooth voiced 'j' sound." },
+      { letter: "त", type: "consonant", sound: "ta (soft dental t)", word: "तरबूज", translit: "Tarbooz", meaning: "Watermelon", tip: "Touch tongue gently to back of front teeth (softer than English 't')." },
+      { letter: "प", type: "consonant", sound: "pa (clean p)", word: "पतंग", translit: "Patang", meaning: "Kite", tip: "Lips pop cleanly without extra breath." },
+      { letter: "म", type: "consonant", sound: "ma (as in mother)", word: "मछली", translit: "Machhli", meaning: "Fish", tip: "Gentle humming 'm' sound." },
+      { letter: "र", type: "consonant", sound: "ra (light tap r)", word: "रस्सी", translit: "Rassi", meaning: "Rope", tip: "Give the tongue tip a single quick tap." },
+      { letter: "स", type: "consonant", sound: "sa (as in sun)", word: "सेब", translit: "Seb", meaning: "Apple", tip: "Clean crisp 's' sound." },
+      { letter: "ह", type: "consonant", sound: "ha (as in hat)", word: "हाथी", translit: "Haathi", meaning: "Elephant", tip: "Light airy 'h' sound." }
+    ];
+
+    const closeBtn = modal.querySelector(".modal-close");
+    const letterEl = document.getElementById("practice-letter");
+    const soundEl = document.getElementById("practice-sound");
+    const wordEl = document.getElementById("practice-word");
+    const meaningEl = document.getElementById("practice-word-meaning");
+    const countEl = document.getElementById("practice-counter");
+    const starsEl = document.getElementById("practice-stars");
+    const tipEl = document.getElementById("practice-tip");
+    const hearLetterBtn = document.getElementById("practice-hear-letter");
+    const hearWordBtn = document.getElementById("practice-hear-word");
+    const markBtn = document.getElementById("practice-mark-btn");
+    const prevBtn = document.getElementById("practice-prev");
+    const nextBtn = document.getElementById("practice-next");
+    const shuffleBtn = document.getElementById("practice-shuffle");
+    const slowToggle = document.getElementById("practice-slow-toggle");
+    const tabBtns = modal.querySelectorAll("[data-practice-filter]");
+
+    let filter = "all";
+    let list = CARDS.slice();
+    let idx = 0;
+    const practised = new Set();
+
+    function pickHindiVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find((v) => v.lang === "hi-IN") || voices.find((v) => v.lang.toLowerCase().startsWith("hi")) || null;
+    }
+
+    function speakText(text, label) {
+      if (!("speechSynthesis" in window)) {
+        tipEl.textContent = `Audio isn't supported here — say "${label}" aloud using the guide above!`;
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const hv = pickHindiVoice();
+        if (hv) u.voice = hv;
+        u.lang = "hi-IN";
+        u.rate = slowToggle?.checked ? 0.62 : 0.88;
+        u.pitch = 1.02;
+        u.onerror = () => {
+          tipEl.textContent = `Tip: Say "${label}" aloud following the phonetic guide above.`;
+        };
+        window.speechSynthesis.speak(u);
+        tipEl.textContent = hv
+          ? `Playing ${label} (${slowToggle?.checked ? "slow" : "normal"} speed). Now say it out loud!`
+          : `Playing ${label} — if your device lacks a Hindi voice, follow the phonetic guide above!`;
+      } catch (_) {
+        tipEl.textContent = `Say "${label}" aloud following the phonetic guide above!`;
+      }
+    }
+
+    function renderCard() {
+      const c = list[idx];
+      if (!c) return;
+      letterEl.textContent = c.letter;
+      soundEl.textContent = `Sound: ${c.sound}`;
+      wordEl.textContent = c.word;
+      meaningEl.textContent = `${c.translit} — ${c.meaning}`;
+      countEl.textContent = `${idx + 1} / ${list.length}`;
+      starsEl.textContent = `⭐ ${practised.size} practised`;
+      tipEl.textContent = c.tip;
+      if (markBtn) {
+        const done = practised.has(c.letter);
+        markBtn.textContent = done ? "✓ Practised" : "Mark Practised";
+        markBtn.className = `btn btn-sm ${done ? "btn-sage" : "btn-outline"}`;
+      }
+    }
+
+    function setFilter(nextFilter) {
+      filter = nextFilter;
+      list = filter === "all" ? CARDS.slice() : CARDS.filter((c) => c.type === filter);
+      idx = 0;
+      tabBtns.forEach((b) => {
+        const active = b.getAttribute("data-practice-filter") === filter;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      renderCard();
+    }
+
+    function openModal() {
+      renderCard();
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    openBtn.addEventListener("click", openModal);
+    closeBtn?.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowRight") { idx = (idx + 1) % list.length; renderCard(); }
+      if (e.key === "ArrowLeft") { idx = (idx - 1 + list.length) % list.length; renderCard(); }
+    });
+
+    tabBtns.forEach((b) => b.addEventListener("click", () => setFilter(b.getAttribute("data-practice-filter"))));
+    hearLetterBtn?.addEventListener("click", () => {
+      const c = list[idx];
+      speakText(c.letter, `${c.letter} (${c.sound})`);
+    });
+    hearWordBtn?.addEventListener("click", () => {
+      const c = list[idx];
+      speakText(c.word, `${c.word} (${c.translit})`);
+    });
+    markBtn?.addEventListener("click", () => {
+      const c = list[idx];
+      if (practised.has(c.letter)) practised.delete(c.letter);
+      else practised.add(c.letter);
+      renderCard();
+    });
+    prevBtn?.addEventListener("click", () => { idx = (idx - 1 + list.length) % list.length; renderCard(); });
+    nextBtn?.addEventListener("click", () => { idx = (idx + 1) % list.length; renderCard(); });
+    shuffleBtn?.addEventListener("click", () => {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      idx = 0;
+      renderCard();
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     hydrateConfig();
     initMobileNav();
@@ -1033,5 +1146,6 @@
     initEnquiryForms();
     initArticleModals();
     initLeadCRM();
+    initMiniPractice();
   });
 })();
