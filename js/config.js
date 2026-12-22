@@ -8,8 +8,8 @@
 
 window.ACADEMY_CONFIG = {
   // Brand & positioning
-  brandName: "Online Learning Academy",
-  brandShort: "OLA",
+  brandName: "Hindiyam Vaani Academy",
+  brandShort: "HVA",
   brandTagline: "Personalised Hindi classes for school students, beginners & international learners.",
   hindiWordmark: "हिन्दी शिक्षा",
   city: "Bengaluru, India",
@@ -21,7 +21,7 @@ window.ACADEMY_CONFIG = {
     experienceYears: "12+",
     qualifications: "Graduate & Certified Hindi Educator",
     languages: "Hindi, English",
-    regionsTaught: "India (incl. Karnataka & Tamil Nadu) and UAE",
+    regionsTaught: "India (incl. Karnataka, Tamil Nadu, Uttar Pradesh, Mizoram) and UAE",
     photo: "assets/images/teacher-portrait.svg",
     introVideoUrl: ""
   },
@@ -35,7 +35,7 @@ window.ACADEMY_CONFIG = {
   integrations: {
     // Paste your deployed Google Apps Script Web App URL (ends with /exec)
     // Setup guide: backend/google-apps-script.gs & README.md
-    googleSheetUrl: "",
+    googleSheetUrl: "https://script.google.com/macros/s/AKfycbzKbGevRXvUu0Cndf5iNe1Bf-5yiKzJuFAiQA-yrSh4ueXoXLhauBcyCNJw_UP6o5gOTQ/exec",
     // Optional email-only fallback (if you don't use Google Sheets):
     formspreeEndpoint: "",
     web3formsKey: "",
