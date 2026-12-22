@@ -40,7 +40,7 @@ window.ACADEMY_CONFIG = {
   integrations: {
     // Paste your deployed Google Apps Script Web App URL (ends with /exec)
     // Setup guide: backend/google-apps-script.gs & README.md
-    googleSheetUrl: "",
+    googleSheetUrl: "https://script.google.com/macros/s/AKfycbzKbGevRXvUu0Cndf5iNe1Bf-5yiKzJuFAiQA-yrSh4ueXoXLhauBcyCNJw_UP6o5gOTQ/exec",
     // Optional email-only fallback (if you don't use Google Sheets):
     formspreeEndpoint: "",
     web3formsKey: "",
