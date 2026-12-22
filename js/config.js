@@ -8,8 +8,8 @@
 
 window.ACADEMY_CONFIG = {
   // Brand & positioning
-  brandName: "Hindiyam Vaani Academy",
-  brandShort: "HVA",
+  brandName: "Binee Vaani Academy",
+  brandShort: "BVA",
   brandTagline: "Personalised Hindi classes for school students, beginners & international learners.",
   hindiWordmark: "हिन्दी शिक्षा",
   city: "Bengaluru, India",
