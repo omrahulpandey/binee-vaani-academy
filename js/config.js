@@ -2,28 +2,28 @@
    Online Learning Academy — Central Site Configuration
    ----------------------------------------------------------------------------
    Edit this ONE file to customize the entire website with your real details.
-   Everything across navigation, footer, consultation forms,
-   pricing payment links, and policy pages reads from window.ACADEMY_CONFIG.
+   Everything across navigation, footer, consultation forms, pricing links,
+   admin panel access, and live backend reads from window.ACADEMY_CONFIG.
    ============================================================================ */
 
 window.ACADEMY_CONFIG = {
-  // Brand & positioning (Section 18 suggests working name "Online Learning Academy")
+  // Brand & positioning
   brandName: "Online Learning Academy",
   brandShort: "OLA",
   brandTagline: "Personalised Hindi classes for school students, beginners & international learners.",
   hindiWordmark: "हिन्दी शिक्षा",
   city: "Bengaluru, India",
 
-  // Lead Educator (replace with your sister's real name, qualifications & photo)
+  // Lead Educator (replace with real name, qualifications & photo)
   teacher: {
     name: "Lead Hindi Educator",
     role: "Founder & Senior Hindi Faculty",
     experienceYears: "12+",
-    qualifications: "Graduate & Certified Hindi Educator (update in js/config.js)",
+    qualifications: "Graduate & Certified Hindi Educator",
     languages: "Hindi, English",
     regionsTaught: "India (incl. Karnataka & Tamil Nadu) and UAE",
     photo: "assets/images/teacher-portrait.svg",
-    introVideoUrl: "" // Optional: paste a YouTube embed URL (e.g. https://www.youtube.com/embed/...)
+    introVideoUrl: ""
   },
 
   // Contact channels (replace placeholders before going live)
@@ -31,29 +31,44 @@ window.ACADEMY_CONFIG = {
     email: "admissions@onlinelearningacademy.in",
     phoneDisplay: "+91 98000 00000",
     phoneHref: "tel:+919800000000",
-    hoursIST: "Mon–Sat, 9:00 AM – 8:00 PM IST",
     hoursGST: "Mon–Sat, 7:30 AM – 6:30 PM GST (UAE)",
     grievanceEmail: "privacy@onlinelearningacademy.in",
-    siteUrl: "https://your-domain.com" // Update after deploying for SEO canonical/sitemap
+    siteUrl: "https://your-domain.com"
   },
 
-  // Free Form Backend (Optional — works out of the box with local preview + Email)
-  // Paste a free Formspree endpoint (https://formspree.io/f/xxxxxx) OR Web3Forms access key
+  // Free Live Backend Integrations (recommended: Google Sheets + Apps Script)
   integrations: {
-    formspreeEndpoint: "", // e.g. "https://formspree.io/f/abc123xy"
-    web3formsKey: "",      // e.g. "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-    calendlyUrl: "",       // Optional: Cal.com or Calendly booking link for 15-min slots
-    analyticsId: ""        // Optional: GA4 / Plausible reference note
+    // Paste your deployed Google Apps Script Web App URL (ends with /exec)
+    // Setup guide: backend/google-apps-script.gs & README.md
+    googleSheetUrl: "",
+    // Optional email-only fallback (if you don't use Google Sheets):
+    formspreeEndpoint: "",
+    web3formsKey: "",
+    calendlyUrl: "",
+    analyticsId: ""
   },
 
-  // Razorpay / Payment Links (paste live hosted checkout links when approved)
+  // Admin Panel (leads.html) access control
+  // NOTE: When `googleSheetUrl` is set, the passcode is verified on Google's
+  // servers (Script Property ADMIN_PASSCODE). When running in local browser
+  // preview mode (no Google Sheet URL yet), leads.html checks against the
+  // SHA-256 hash below.
+  // Default preview password:  OLA@Admin2026
+  // To generate a new SHA-256 hash in your browser console:
+  //   crypto.subtle.digest("SHA-256", new TextEncoder().encode("YourNewPass"))
+  //     .then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("")));
+  admin: {
+    localPasswordSha256: "88c506693c3a1d17e4fc9725b960948236798e95fa6005053403e651d6181fe6"
+  },
+
+  // Optional Razorpay / Payment Links
   payments: {
-    basicIN: "",      // e.g. "https://rzp.io/l/ola-basic-in"
-    standardIN: "",   // e.g. "https://rzp.io/l/ola-standard-in"
-    intensiveIN: "",  // e.g. "https://rzp.io/l/ola-intensive-in"
-    basicINTL: "",    // e.g. "https://rzp.io/l/ola-basic-intl"
-    standardINTL: "", // e.g. "https://rzp.io/l/ola-standard-intl"
-    intensiveINTL: "" // e.g. "https://rzp.io/l/ola-intensive-intl"
+    basicIN: "",
+    standardIN: "",
+    intensiveIN: "",
+    basicINTL: "",
+    standardINTL: "",
+    intensiveINTL: ""
   },
 
   // Social links (leave blank to hide link)
@@ -63,9 +78,9 @@ window.ACADEMY_CONFIG = {
     facebook: ""
   },
 
-  // Indicative initial test pricing from Blueprint Section 10
+  // Pricing display values
   pricing: {
-    currencyNote: "Initial test pricing ranges — final quote confirmed during your free 15-minute consultation.",
+    currencyNote: "Final fees confirmed after your free 15-minute consultation.",
     india: {
       symbol: "₹",
       schoolPerClass: "500–650",

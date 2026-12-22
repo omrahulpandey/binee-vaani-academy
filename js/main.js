@@ -54,9 +54,6 @@
     document.querySelectorAll("[data-cfg-year]").forEach((el) => {
       el.textContent = String(new Date().getFullYear());
     });
-    document.querySelectorAll("[data-cfg-hours-ist]").forEach((el) => {
-      if (CFG.contact?.hoursIST) el.textContent = CFG.contact.hoursIST;
-    });
     document.querySelectorAll("[data-cfg-hours-gst]").forEach((el) => {
       if (CFG.contact?.hoursGST) el.textContent = CFG.contact.hoursGST;
     });
@@ -181,7 +178,6 @@
         } else {
           btn.href = `consultation.html?plan=${encodeURIComponent(plan)}&region=${encodeURIComponent(region)}`;
           btn.removeAttribute("target");
-          btn.textContent = "Request Payment Link";
         }
       });
       buttons.forEach((b) => {
@@ -220,18 +216,14 @@
     saveLeads(existing);
   }
 
-  // Enquiry / Free Consultation Form Handling (Section 6.2 fields)
+  // Enquiry / Free Consultation Form Handling (streamlined mobile-friendly fields)
   function initEnquiryForms() {
     const forms = document.querySelectorAll("form[data-enquiry-form]");
     if (!forms.length) return;
 
-    const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
     const params = new URLSearchParams(window.location.search);
 
     forms.forEach((form) => {
-      const tzInput = form.querySelector("[name='timezone']");
-      if (tzInput && !tzInput.value) tzInput.value = detectedTz;
-
       const progInput = form.querySelector("[name='programme']");
       if (progInput && params.get("programme")) {
         for (const opt of progInput.options) {
@@ -240,11 +232,6 @@
             break;
           }
         }
-      }
-
-      const planNote = form.querySelector("[name='notes']");
-      if (planNote && params.get("plan")) {
-        planNote.value = `Interested in the ${params.get("plan")} monthly package (${params.get("region") === "intl" ? "International USD" : "India INR"}).`;
       }
 
       form.addEventListener("submit", async (e) => {
@@ -259,6 +246,7 @@
           submitBtn.textContent = "Submitting enquiry…";
         }
 
+        const planParam = params.get("plan");
         const lead = {
           id: `LEAD-${Date.now().toString().slice(-6)}`,
           createdAt: new Date().toISOString(),
@@ -266,21 +254,16 @@
           email: String(fd.get("email") || "").trim(),
           phone: String(fd.get("phone") || "").trim(),
           country: String(fd.get("country") || "").trim(),
-          city: String(fd.get("city") || "").trim(),
-          timezone: String(fd.get("timezone") || detectedTz).trim(),
-          studentAge: String(fd.get("student_age") || "").trim(),
           grade: String(fd.get("grade") || "").trim(),
           board: String(fd.get("board") || "").trim(),
           programme: String(fd.get("programme") || "").trim(),
           level: String(fd.get("level") || "").trim(),
-          timing: String(fd.get("preferred_timing") || "").trim(),
           channel: String(fd.get("preferred_channel") || "Email").trim(),
-          source: String(fd.get("source") || document.title).trim(),
+          source: String(fd.get("source") || "").trim(),
           submittedPage: window.location.pathname.split("/").pop() || "index.html",
           formId: form.id || "enquiry-form",
-          notes: String(fd.get("notes") || "").trim(),
+          notes: planParam ? `Interested in the ${planParam} plan.` : "",
           privacyConsent: fd.get("privacy_consent") === "on",
-          marketingConsent: fd.get("marketing_consent") === "on",
           stage: "New enquiry",
           followUpDate: "",
           isSample: false,
@@ -289,14 +272,26 @@
           ]
         };
 
-        // 1. Always save locally so the owner can inspect in leads.html
+        // 1. Always keep a local copy for instant preview
         addLead(lead);
 
-        // 2. If Formspree or Web3Forms is configured, send real email notification!
+        // 2. Send live to free Google Sheets Apps Script (preferred) or Formspree/Web3Forms
         let remoteSent = false;
         let remoteNote = "";
+        const sheetUrl = (CFG.integrations?.googleSheetUrl || "").trim();
         try {
-          if (CFG.integrations?.formspreeEndpoint) {
+          if (sheetUrl) {
+            // text/plain avoids CORS preflight OPTIONS failure on Google Apps Script
+            const resp = await fetch(sheetUrl, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: "create", lead })
+            });
+            if (resp.ok) {
+              const data = await resp.json().catch(() => ({ ok: true }));
+              remoteSent = data.ok !== false;
+            }
+          } else if (CFG.integrations?.formspreeEndpoint) {
             const resp = await fetch(CFG.integrations.formspreeEndpoint, {
               method: "POST",
               headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -311,21 +306,21 @@
             });
             remoteSent = resp.ok;
           }
-        } catch (err) {
-          remoteNote = "Could not reach the configured form service right now; you can send directly via Email below.";
+        } catch (_) {
+          remoteNote = "Could not reach the online sheet right now. You can also send your details directly via Email below.";
         }
 
-        // 3. Build instant Email follow-up link with prefilled summary
+        // 3. Build instant Email follow-up link
         const summaryLines = [
           `Namaste! I submitted an enquiry (${lead.id}) for a free 15-minute Hindi consultation.`,
           `Parent/Learner: ${lead.name}`,
-          `Location/Timezone: ${[lead.city, lead.country].filter(Boolean).join(", ")} (${lead.timezone})`,
+          `Phone: ${lead.phone}`,
+          `Country: ${lead.country}`,
           `Programme: ${lead.programme || "Hindi Classes"}`,
-          lead.grade ? `Grade/Age: ${lead.grade} ${lead.studentAge ? `(${lead.studentAge})` : ""}` : "",
-          lead.board ? `Board: ${lead.board}` : "",
+          lead.grade ? `Grade/Class: ${lead.grade}` : "",
+          lead.board && lead.board !== "N/A" ? `Board: ${lead.board}` : "",
           lead.level ? `Current Level: ${lead.level}` : "",
-          lead.timing ? `Preferred Timing: ${lead.timing}` : "",
-          lead.notes ? `Goal: ${lead.notes}` : ""
+          `Preferred Channel: ${lead.channel}`
         ].filter(Boolean).join("\n");
 
         const mailHref = `mailto:${CFG.contact?.email || "admissions@onlinelearningacademy.in"}?subject=${encodeURIComponent(`Free Hindi Consultation Enquiry — ${lead.name} (${lead.id})`)}&body=${encodeURIComponent(summaryLines)}`;
@@ -333,14 +328,13 @@
         const resultBox = form.querySelector("[data-form-result]") || form.parentElement.querySelector("[data-form-result]");
         if (resultBox) {
           resultBox.innerHTML = `
-            <h4>Enquiry recorded — Reference ${lead.id}</h4>
+            <h4>Enquiry received — Reference ${lead.id}</h4>
             <p class="small">${remoteSent
-              ? "Thank you! Your enquiry has been sent to our admissions email and logged locally. We will confirm your free 15-minute consultation shortly."
-              : "Your enquiry is saved in this browser's Lead Tracker preview. To notify the academy immediately (before connecting a free Formspree/Web3Forms endpoint in <code>js/config.js</code>), tap Email below:"}</p>
+              ? "Thank you! Your enquiry has been saved securely and our team will reach out shortly to schedule your free 15-minute consultation."
+              : "Thank you! Your enquiry has been recorded. You may also tap Email below to send a copy straight to our admissions desk."}</p>
             ${remoteNote ? `<p class="small muted">${remoteNote}</p>` : ""}
             <div class="btn-row" style="margin-top:14px;">
               <a class="btn btn-outline btn-sm" href="${mailHref}">Send via Email</a>
-              <a class="btn btn-navy btn-sm" href="leads.html">View in Admin Panel</a>
             </div>
           `;
           resultBox.classList.add("visible");
@@ -352,7 +346,6 @@
           submitBtn.textContent = origLabel;
         }
         form.reset();
-        if (tzInput) tzInput.value = detectedTz;
       });
     });
   }
@@ -389,10 +382,33 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   }
 
-  // Admin Panel — Interactive Leads & Enquiries Table (leads.html)
+  // Helper: SHA-256 hex digest using Web Crypto API
+  async function sha256Hex(text) {
+    const data = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  // Admin Panel — Password-Protected Live Google Sheets + Local Preview (leads.html)
   function initLeadCRM() {
     const tableBody = document.getElementById("crm-table-body");
-    if (!tableBody) return;
+    const authGate = document.getElementById("crm-auth-gate");
+    const panelWrap = document.getElementById("crm-panel-content");
+    if (!tableBody || !authGate || !panelWrap) return;
+
+    const SESSION_KEY = "ola_admin_session_pass_v1";
+    const sheetUrl = (CFG.integrations?.googleSheetUrl || "").trim();
+    const isLiveMode = Boolean(sheetUrl);
+
+    const authForm = document.getElementById("crm-auth-form");
+    const pwInput = document.getElementById("crm-password-input");
+    const pwToggle = document.getElementById("crm-password-toggle");
+    const authErr = document.getElementById("crm-auth-error");
+    const authModeNote = document.getElementById("crm-auth-mode-note");
+    const lockBtn = document.getElementById("crm-lock-btn");
+    const refreshBtn = document.getElementById("crm-refresh-btn");
+    const modeBadge = document.getElementById("crm-mode-badge");
+    const modeNotice = document.getElementById("crm-mode-notice");
 
     const searchInput = document.getElementById("crm-search");
     const stageFilter = document.getElementById("crm-stage-filter");
@@ -409,6 +425,29 @@
 
     let activeTab = "all";
     let toastTimer = null;
+    let currentPasscode = "";
+    let liveLeadsCache = [];
+
+    if (authModeNote) {
+      authModeNote.textContent = isLiveMode
+        ? "Passcode is verified securely against your Google Apps Script backend before live sheet data is returned."
+        : "Currently in local browser preview mode. Connect your free Google Sheet Web App URL in js/config.js to fetch live submissions across devices.";
+    }
+    if (modeBadge) {
+      modeBadge.textContent = isLiveMode ? "Live Google Sheet Connected" : "Local Preview Mode";
+      modeBadge.className = `status-tag ${isLiveMode ? "status-good" : "status-practice"}`;
+    }
+    if (modeNotice) {
+      modeNotice.innerHTML = isLiveMode
+        ? "<strong>Live data active:</strong> Showing enquiries fetched directly from your private Google Sheet. Changes made here sync live to Google Sheets."
+        : "<strong>Local preview mode:</strong> Form submissions are currently stored only in <strong>this browser</strong>. To store &amp; fetch live data across all devices for free on GitHub Pages, follow the 3-minute setup in <code>backend/google-apps-script.gs</code> and paste the Web App URL into <code>js/config.js</code>.";
+    }
+    if (isLiveMode) {
+      if (resetBtn) resetBtn.style.display = "none";
+      if (clearBtn) clearBtn.style.display = "none";
+    } else if (refreshBtn) {
+      refreshBtn.style.display = "none";
+    }
 
     function showToast(msg) {
       if (!toastEl) return;
@@ -416,6 +455,18 @@
       toastEl.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function showAuthError(msg) {
+      if (!authErr) return;
+      authErr.textContent = msg;
+      authErr.classList.add("visible");
+    }
+
+    function clearAuthError() {
+      if (!authErr) return;
+      authErr.textContent = "";
+      authErr.classList.remove("visible");
     }
 
     function getSampleLeads() {
@@ -427,21 +478,14 @@
           email: "parent.example@demo.local",
           phone: "+91 98XXX XXXXX",
           country: "India",
-          city: "Bengaluru",
-          timezone: "Asia/Kolkata",
-          studentAge: "12",
           grade: "Grade 7",
           board: "CBSE",
           programme: "Hindi School Tuition",
           level: "Intermediate (needs grammar help)",
-          timing: "Weekday evenings 6 PM IST",
           channel: "Email",
-          source: "Google Search",
           submittedPage: "hindi-tuition-for-cbse-students.html",
-          formId: "form-hindi-tuition-for-cbse-students",
-          notes: "Illustrative sample lead — preparing for annual exams.",
+          notes: "Illustrative sample row — preparing for annual exams.",
           privacyConsent: true,
-          marketingConsent: false,
           stage: "New enquiry",
           followUpDate: "2026-12-23",
           isSample: true,
@@ -454,21 +498,14 @@
           email: "family.uae@demo.local",
           phone: "+971 50 XXX XXXX",
           country: "UAE",
-          city: "Dubai",
-          timezone: "Asia/Dubai",
-          studentAge: "9",
           grade: "Grade 4",
           board: "CBSE",
           programme: "Hindi Classes for Kids Abroad",
           level: "Beginner reading & writing",
-          timing: "Tue/Thu 5:30 PM GST",
           channel: "Email",
-          source: "Parent / Friend Referral",
           submittedPage: "hindi-classes-for-kids-in-uae.html",
-          formId: "form-hindi-classes-for-kids-in-uae",
-          notes: "Illustrative sample lead — non-Hindi-speaking home.",
+          notes: "Illustrative sample row — non-Hindi-speaking home.",
           privacyConsent: true,
-          marketingConsent: true,
           stage: "Contacted",
           followUpDate: "2026-12-24",
           isSample: true,
@@ -484,21 +521,14 @@
           email: "learner.chennai@demo.local",
           phone: "+91 94XXX XXXXX",
           country: "India",
-          city: "Chennai",
-          timezone: "Asia/Kolkata",
-          studentAge: "Adult",
           grade: "Adult Beginner",
           board: "N/A",
           programme: "Spoken Hindi for Beginners",
           level: "Complete beginner",
-          timing: "Weekend mornings IST",
           channel: "Phone call",
-          source: "Instagram / YouTube / Facebook",
           submittedPage: "hindi-for-tamil-speakers.html",
-          formId: "form-hindi-for-tamil-speakers",
-          notes: "Illustrative sample lead — conversational Hindi for work.",
+          notes: "Illustrative sample row — conversational Hindi for work.",
           privacyConsent: true,
-          marketingConsent: false,
           stage: "Consultation booked",
           followUpDate: "2026-12-25",
           isSample: true,
@@ -507,7 +537,7 @@
       ];
     }
 
-    function ensureLeadsLoaded() {
+    function getLocalLeads() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw === null) {
         const samples = getSampleLeads();
@@ -520,6 +550,44 @@
       } catch (_) {
         return [];
       }
+    }
+
+    function getLeads() {
+      return isLiveMode ? liveLeadsCache : getLocalLeads();
+    }
+
+    async function fetchLiveLeads(passcode) {
+      const url = `${sheetUrl}${sheetUrl.includes("?") ? "&" : "?"}action=list&passcode=${encodeURIComponent(passcode)}`;
+      const resp = await fetch(url, { method: "GET" });
+      if (!resp.ok) throw new Error("Unable to reach Google Sheet Web App.");
+      const data = await resp.json();
+      if (!data.ok) throw new Error(data.error || "Invalid passcode.");
+      liveLeadsCache = Array.isArray(data.leads) ? data.leads : [];
+      return liveLeadsCache;
+    }
+
+    async function syncLiveUpdate(lead) {
+      if (!isLiveMode) return true;
+      const resp = await fetch(sheetUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "update", passcode: currentPasscode, lead })
+      });
+      const data = await resp.json();
+      if (!data.ok) throw new Error(data.error || "Update failed.");
+      return true;
+    }
+
+    async function syncLiveDelete(id) {
+      if (!isLiveMode) return true;
+      const resp = await fetch(sheetUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "delete", passcode: currentPasscode, id })
+      });
+      const data = await resp.json();
+      if (!data.ok) throw new Error(data.error || "Delete failed.");
+      return true;
     }
 
     function escapeHtml(s) {
@@ -550,8 +618,7 @@
 
     function openDetailModal(leadId) {
       if (!modal || !modalBody) return;
-      const all = ensureLeadsLoaded();
-      const l = all.find((x) => x.id === leadId);
+      const l = getLeads().find((x) => x.id === leadId);
       if (!l) return;
 
       modalTitle.textContent = l.name || "Lead Details";
@@ -571,16 +638,12 @@
         <dl class="detail-grid">
           <div class="detail-item"><dt>Email</dt><dd>${escapeHtml(l.email || "—")}</dd></div>
           <div class="detail-item"><dt>Phone</dt><dd>${escapeHtml(l.phone || "—")}</dd></div>
-          <div class="detail-item"><dt>Location</dt><dd>${escapeHtml([l.city, l.country].filter(Boolean).join(", ") || "—")}</dd></div>
-          <div class="detail-item"><dt>Timezone</dt><dd>${escapeHtml(l.timezone || "—")}</dd></div>
-          <div class="detail-item"><dt>Programme</dt><dd>${escapeHtml(l.programme || "—")}</dd></div>
-          <div class="detail-item"><dt>Age / Grade / Board</dt><dd>${escapeHtml([l.studentAge, l.grade, l.board].filter(Boolean).join(" · ") || "—")}</dd></div>
-          <div class="detail-item"><dt>Current Level</dt><dd>${escapeHtml(l.level || "—")}</dd></div>
-          <div class="detail-item"><dt>Preferred Timing</dt><dd>${escapeHtml(l.timing || "—")}</dd></div>
+          <div class="detail-item"><dt>Country</dt><dd>${escapeHtml(l.country || "—")}</dd></div>
           <div class="detail-item"><dt>Preferred Channel</dt><dd>${escapeHtml(l.channel || "—")}</dd></div>
-          <div class="detail-item"><dt>Lead Source</dt><dd>${escapeHtml(l.source || "—")}</dd></div>
+          <div class="detail-item"><dt>Programme</dt><dd>${escapeHtml(l.programme || "—")}</dd></div>
+          <div class="detail-item"><dt>Grade / Board</dt><dd>${escapeHtml([l.grade, l.board && l.board !== "N/A" ? l.board : ""].filter(Boolean).join(" · ") || "—")}</dd></div>
+          <div class="detail-item"><dt>Current Level</dt><dd>${escapeHtml(l.level || "—")}</dd></div>
           <div class="detail-item"><dt>Privacy Consent</dt><dd>${l.privacyConsent ? "Yes (recorded)" : "No"}</dd></div>
-          <div class="detail-item"><dt>Marketing Opt-in</dt><dd>${l.marketingConsent ? "Yes" : "No"}</dd></div>
         </dl>
 
         <div class="form-grid" style="margin-bottom:16px;">
@@ -593,7 +656,7 @@
             <input id="modal-followup-input" type="date" class="form-control" value="${escapeHtml(l.followUpDate || "")}">
           </div>
           <div class="form-group full">
-            <label for="modal-notes-input">Learning Goals / Admin Notes</label>
+            <label for="modal-notes-input">Admin Notes</label>
             <textarea id="modal-notes-input" class="form-control" rows="3">${escapeHtml(l.notes || "")}</textarea>
           </div>
         </div>
@@ -606,8 +669,8 @@
         <ul class="activity-list">${activities}</ul>
       `;
 
-      modalBody.querySelector("#modal-save-changes")?.addEventListener("click", () => {
-        const list = ensureLeadsLoaded();
+      modalBody.querySelector("#modal-save-changes")?.addEventListener("click", async () => {
+        const list = getLeads();
         const item = list.find((x) => x.id === leadId);
         if (!item) return;
         const newStage = modalBody.querySelector("#modal-stage-select").value;
@@ -623,48 +686,75 @@
           item.notes = newNotes;
         }
         item.followUpDate = newFollow;
-        saveLeads(list);
-        render();
-        openDetailModal(leadId);
-        showToast(`Saved updates for ${item.name}.`);
+        try {
+          if (isLiveMode) {
+            await syncLiveUpdate(item);
+          } else {
+            saveLeads(list);
+          }
+          render();
+          openDetailModal(leadId);
+          showToast(`Saved updates for ${item.name}.`);
+        } catch (err) {
+          showToast(`Sync failed: ${err.message}`);
+        }
       });
 
-      modalBody.querySelector("#modal-mark-contacted")?.addEventListener("click", () => {
-        moveLeadStage(leadId, "Contacted");
+      modalBody.querySelector("#modal-mark-contacted")?.addEventListener("click", async () => {
+        await moveLeadStage(leadId, "Contacted");
         openDetailModal(leadId);
       });
 
-      modalBody.querySelector("#modal-remove-lead")?.addEventListener("click", () => {
-        if (removeLead(leadId)) closeModal();
+      modalBody.querySelector("#modal-remove-lead")?.addEventListener("click", async () => {
+        if (await removeLead(leadId)) closeModal();
       });
 
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
     }
 
-    function moveLeadStage(id, newStage) {
-      const all = ensureLeadsLoaded();
+    async function moveLeadStage(id, newStage) {
+      const all = getLeads();
       const target = all.find((x) => x.id === id);
-      if (!target) return;
-      if (target.stage === newStage) return;
+      if (!target || target.stage === newStage) return;
       const old = target.stage;
       target.stage = newStage;
       target.activities = target.activities || [];
       target.activities.push({ at: new Date().toISOString(), text: `Moved from "${old}" to "${newStage}".` });
-      saveLeads(all);
-      render();
-      showToast(`Moved "${target.name}" to ${newStage}.`);
+      try {
+        if (isLiveMode) {
+          await syncLiveUpdate(target);
+        } else {
+          saveLeads(all);
+        }
+        render();
+        showToast(`Moved "${target.name}" to ${newStage}.`);
+      } catch (err) {
+        target.stage = old;
+        target.activities.pop();
+        render();
+        showToast(`Could not update: ${err.message}`);
+      }
     }
 
-    function removeLead(id) {
-      const all = ensureLeadsLoaded();
+    async function removeLead(id) {
+      const all = getLeads();
       const target = all.find((x) => x.id === id);
       if (!target) return false;
-      const updated = all.filter((x) => x.id !== id);
-      saveLeads(updated);
-      render();
-      showToast(`Removed lead "${target.name}".`);
-      return true;
+      try {
+        if (isLiveMode) {
+          await syncLiveDelete(id);
+          liveLeadsCache = all.filter((x) => x.id !== id);
+        } else {
+          saveLeads(all.filter((x) => x.id !== id));
+        }
+        render();
+        showToast(`Removed lead "${target.name}".`);
+        return true;
+      } catch (err) {
+        showToast(`Could not remove: ${err.message}`);
+        return false;
+      }
     }
 
     function renderTabs(leads) {
@@ -693,14 +783,13 @@
     }
 
     function render() {
-      const leads = ensureLeadsLoaded();
+      const leads = getLeads();
       const q = (searchInput?.value || "").toLowerCase().trim();
       const st = stageFilter?.value || activeTab || "all";
       activeTab = st;
 
       renderTabs(leads);
 
-      // Update summary tiles
       const elTotal = document.getElementById("stat-total");
       const elNew = document.getElementById("stat-new");
       const elContacted = document.getElementById("stat-contacted");
@@ -712,13 +801,12 @@
 
       const filtered = leads.filter((l) => {
         const matchStage = st === "all" || l.stage === st;
-        const blob = `${l.id} ${l.name} ${l.email} ${l.phone} ${l.country} ${l.city} ${l.timezone} ${l.programme} ${l.grade} ${l.board} ${l.level} ${l.timing} ${l.source} ${l.submittedPage} ${l.notes}`.toLowerCase();
-        const matchQuery = !q || blob.includes(q);
-        return matchStage && matchQuery;
+        const blob = `${l.id} ${l.name} ${l.email} ${l.phone} ${l.country} ${l.programme} ${l.grade} ${l.board} ${l.level} ${l.notes}`.toLowerCase();
+        return matchStage && (!q || blob.includes(q));
       });
 
       if (!filtered.length) {
-        tableBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:36px; color:var(--ink-muted);">No leads in this view. Try switching category tabs, clearing search, or submitting a form on the <a href="consultation.html">Consultation page</a>.</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:36px; color:var(--ink-muted);">No leads in this view. Try switching category tabs, clearing search, or submitting a form on the <a href="consultation.html">Consultation page</a>.</td></tr>`;
         return;
       }
 
@@ -729,7 +817,7 @@
           <tr>
             <td>
               <strong>${escapeHtml(l.name)}</strong>
-              ${l.isSample ? '<span class="status-tag status-neutral" style="margin-left:5px;">Sample</span>' : '<span class="status-tag status-good" style="margin-left:5px;">New form</span>'}
+              ${l.isSample ? '<span class="status-tag status-neutral" style="margin-left:5px;">Sample</span>' : '<span class="status-tag status-good" style="margin-left:5px;">Live</span>'}
               <div class="small muted">${escapeHtml(l.id)}</div>
               <div class="small muted">${escapeHtml(formatDate(l.createdAt))}</div>
             </td>
@@ -738,23 +826,14 @@
               <div class="small muted">${escapeHtml(l.phone || "—")}</div>
               <div class="small muted">Pref: ${escapeHtml(l.channel || "Email")}</div>
             </td>
-            <td>
-              ${escapeHtml([l.city, l.country].filter(Boolean).join(", ") || "—")}
-              <div class="small muted">${escapeHtml(l.timezone || "")}</div>
-            </td>
+            <td>${escapeHtml(l.country || "—")}</td>
             <td>
               <strong>${escapeHtml(l.programme || "—")}</strong>
-              <div class="small muted">${escapeHtml([l.studentAge, l.grade, l.board && l.board !== "N/A" ? l.board : ""].filter(Boolean).join(" · ") || "—")}</div>
+              <div class="small muted">${escapeHtml([l.grade, l.board && l.board !== "N/A" ? l.board : ""].filter(Boolean).join(" · ") || "—")}</div>
               <div class="small muted">${escapeHtml(l.level || "")}</div>
             </td>
             <td>
-              <div>${escapeHtml(l.timing || "—")}</div>
-              <div class="small muted">Source: ${escapeHtml(l.source || "—")}</div>
-              <div class="small muted">Page: ${escapeHtml(l.submittedPage || "—")}</div>
-            </td>
-            <td>
               <span class="status-tag ${l.privacyConsent ? "status-good" : "status-practice"}">${l.privacyConsent ? "Privacy ✓" : "No consent"}</span>
-              <div class="small muted" style="margin-top:4px;">Mktg: ${l.marketingConsent ? "Opt-in" : "No"}</div>
             </td>
             <td>
               <select class="form-control" style="padding:6px 10px; font-size:0.83rem; min-width:168px;" data-lead-stage="${escapeHtml(l.id)}" aria-label="Stage for ${escapeHtml(l.name)}">
@@ -779,29 +858,113 @@
       tableBody.querySelectorAll("[data-lead-stage]").forEach((sel) => {
         sel.addEventListener("change", () => moveLeadStage(sel.getAttribute("data-lead-stage"), sel.value));
       });
-
       tableBody.querySelectorAll("[data-lead-contacted]").forEach((btn) => {
         btn.addEventListener("click", () => moveLeadStage(btn.getAttribute("data-lead-contacted"), "Contacted"));
       });
-
       tableBody.querySelectorAll("[data-lead-view]").forEach((btn) => {
         btn.addEventListener("click", () => openDetailModal(btn.getAttribute("data-lead-view")));
       });
-
       tableBody.querySelectorAll("[data-lead-followup]").forEach((inp) => {
-        inp.addEventListener("change", () => {
-          const all = ensureLeadsLoaded();
+        inp.addEventListener("change", async () => {
+          const all = getLeads();
           const target = all.find((x) => x.id === inp.getAttribute("data-lead-followup"));
-          if (target) {
-            target.followUpDate = inp.value;
-            saveLeads(all);
+          if (!target) return;
+          target.followUpDate = inp.value;
+          try {
+            if (isLiveMode) {
+              await syncLiveUpdate(target);
+            } else {
+              saveLeads(all);
+            }
             showToast(`Follow-up date updated for ${target.name}.`);
+          } catch (err) {
+            showToast(`Could not update date: ${err.message}`);
           }
         });
       });
-
       tableBody.querySelectorAll("[data-lead-delete]").forEach((btn) => {
         btn.addEventListener("click", () => removeLead(btn.getAttribute("data-lead-delete")));
+      });
+    }
+
+    function unlockUI() {
+      authGate.style.display = "none";
+      panelWrap.classList.remove("crm-panel-hidden");
+      render();
+    }
+
+    function lockUI() {
+      sessionStorage.removeItem(SESSION_KEY);
+      currentPasscode = "";
+      liveLeadsCache = [];
+      panelWrap.classList.add("crm-panel-hidden");
+      authGate.style.display = "block";
+      if (pwInput) pwInput.value = "";
+      clearAuthError();
+    }
+
+    async function verifyAndUnlock(passcode, silent) {
+      if (!passcode) {
+        if (!silent) showAuthError("Please enter the admin passcode.");
+        return false;
+      }
+      try {
+        if (isLiveMode) {
+          await fetchLiveLeads(passcode);
+        } else {
+          const expectedHash = (CFG.admin?.localPasswordSha256 || "").toLowerCase();
+          const enteredHash = (await sha256Hex(passcode)).toLowerCase();
+          if (!expectedHash || enteredHash !== expectedHash) {
+            if (!silent) showAuthError("Incorrect password. Please try again.");
+            return false;
+          }
+        }
+        currentPasscode = passcode;
+        sessionStorage.setItem(SESSION_KEY, passcode);
+        clearAuthError();
+        unlockUI();
+        return true;
+      } catch (err) {
+        if (!silent) showAuthError(err.message || "Authentication failed.");
+        return false;
+      }
+    }
+
+    if (pwToggle && pwInput) {
+      pwToggle.addEventListener("click", () => {
+        const show = pwInput.type === "password";
+        pwInput.type = show ? "text" : "password";
+        pwToggle.textContent = show ? "Hide" : "Show";
+      });
+    }
+
+    if (authForm) {
+      authForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = authForm.querySelector("button[type='submit']");
+        const orig = btn ? btn.textContent : "";
+        if (btn) { btn.disabled = true; btn.textContent = "Verifying…"; }
+        await verifyAndUnlock((pwInput?.value || "").trim(), false);
+        if (btn) { btn.disabled = false; btn.textContent = orig; }
+      });
+    }
+
+    if (lockBtn) lockBtn.addEventListener("click", () => { lockUI(); showToast("Admin Panel locked."); });
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", async () => {
+        try {
+          refreshBtn.disabled = true;
+          refreshBtn.textContent = "Refreshing…";
+          await fetchLiveLeads(currentPasscode);
+          render();
+          showToast("Synced latest leads from Google Sheets.");
+        } catch (err) {
+          showToast(`Refresh failed: ${err.message}`);
+        } finally {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = "Refresh Live";
+        }
       });
     }
 
@@ -815,10 +978,10 @@
 
     if (exportBtn) {
       exportBtn.addEventListener("click", () => {
-        const leads = ensureLeadsLoaded();
-        const headers = ["ID", "SubmittedAt", "SubmittedPage", "Name", "Email", "Phone", "Country", "City", "Timezone", "Age", "Grade", "Board", "Programme", "Level", "Timing", "Channel", "Source", "Stage", "FollowUpDate", "PrivacyConsent", "MarketingConsent", "Notes"];
+        const leads = getLeads();
+        const headers = ["ID", "SubmittedAt", "SubmittedPage", "Name", "Email", "Phone", "Country", "Grade", "Board", "Programme", "Level", "Channel", "Stage", "FollowUpDate", "PrivacyConsent", "Notes"];
         const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-        const rows = leads.map((l) => [l.id, l.createdAt, l.submittedPage, l.name, l.email, l.phone, l.country, l.city, l.timezone, l.studentAge, l.grade, l.board, l.programme, l.level, l.timing, l.channel, l.source, l.stage, l.followUpDate, l.privacyConsent, l.marketingConsent, l.notes].map(csvCell).join(","));
+        const rows = leads.map((l) => [l.id, l.createdAt, l.submittedPage, l.name, l.email, l.phone, l.country, l.grade, l.board, l.programme, l.level, l.channel, l.stage, l.followUpDate, l.privacyConsent, l.notes].map(csvCell).join(","));
         const csv = [headers.join(","), ...rows].join("\n");
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
@@ -827,18 +990,18 @@
         a.download = `academy-leads-${new Date().toISOString().slice(0, 10)}.csv`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast("Exported all leads to CSV.");
+        showToast("Exported leads to CSV.");
       });
     }
 
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        const existing = ensureLeadsLoaded();
+        const existing = getLocalLeads();
         const existingIds = new Set(existing.map((l) => l.id));
         const samples = getSampleLeads().filter((s) => !existingIds.has(s.id));
         saveLeads([...existing, ...samples]);
         render();
-        showToast(samples.length ? `Loaded ${samples.length} sample row(s).` : "Sample rows are already present.");
+        showToast(samples.length ? `Loaded ${samples.length} sample row(s).` : "Sample rows already present.");
       });
     }
 
@@ -846,11 +1009,17 @@
       clearBtn.addEventListener("click", () => {
         saveLeads([]);
         render();
-        showToast("All leads cleared from local browser storage.");
+        showToast("All local leads cleared.");
       });
     }
 
-    render();
+    // Auto-unlock only for the current browser tab session if already signed in
+    const savedPass = sessionStorage.getItem(SESSION_KEY);
+    if (savedPass) {
+      verifyAndUnlock(savedPass, true).then((ok) => {
+        if (!ok) lockUI();
+      });
+    }
   }
 
   document.addEventListener("DOMContentLoaded", () => {
