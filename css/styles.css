@@ -651,8 +651,12 @@ p:last-child { margin-bottom: 0; }
   color: var(--ink);
 }
 
+.grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+
 /* Progress Preview Table (Section 4.2 preview) */
 .data-table-wrap {
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1444,6 +1448,34 @@ textarea.form-control { min-height: 104px; resize: vertical; }
   .practice-word { font-size: 1.7rem; }
   .practice-nav-row { grid-template-columns: 1fr 1fr; }
   .practice-nav-row #practice-shuffle { grid-column: 1 / -1; order: 3; }
+
+  /* Keep Visible Progress Tracking & Pricing tables fitting cleanly inside mobile width */
+  .grid-2 { gap: 20px !important; }
+  table.data-table:not(.crm-table) {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .data-table:not(.crm-table) th,
+  .data-table:not(.crm-table) td {
+    padding: 8px 6px;
+    font-size: 0.73rem;
+    line-height: 1.32;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  .data-table:not(.crm-table) th {
+    font-size: 0.7rem;
+    letter-spacing: 0.01em;
+  }
+  .data-table:not(.crm-table) .status-tag {
+    padding: 3px 7px;
+    font-size: 0.69rem;
+    line-height: 1.2;
+    white-space: normal;
+    text-align: center;
+  }
+
   .mobile-hide { display: none !important; }
 }
 
